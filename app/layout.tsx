@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Clone TabNews IA",
-  description: "Páginas de exemplo migradas para o Next.js",
+  description: "Reconstrução do TabNews como exercício do curso.dev",
 };
 
 export default function RootLayout({

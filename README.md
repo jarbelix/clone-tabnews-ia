@@ -10,6 +10,9 @@ npm run dev
 
 Páginas disponíveis:
 
-- `/` — índice com links para as páginas
+- `/` — página "Em Construção", com confete, total de conteúdos do TabNews
+  (lido da API pública a cada acesso) e link para o site oficial
 - `/nomes` — lista de nomes
 - `/hackeado` — página de brincadeira
+
+Os links para `/nomes` e `/hackeado` ficam no rodapé da página inicial.

@@ -2,6 +2,23 @@
 
 Todas as alterações relevantes deste projeto são registradas neste arquivo.
 
+## [0.2.0] - 2026-12-04
+
+### Adicionado
+
+- Página inicial "Em Construção" no lugar do índice de páginas, com:
+  - animação de confete ao carregar, usando a biblioteca `react-confetti`;
+  - total de conteúdos publicados no TabNews, lido da API pública a cada
+    acesso (sem cache), com fallback em caso de falha;
+  - link para o site oficial do TabNews.
+- Componente cliente `Confete` para disparar a animação no navegador.
+
+### Alterado
+
+- Links para `/nomes` e `/hackeado` movidos para o rodapé minimalista da
+  página inicial.
+- Metadados do layout e `README.md` atualizados.
+
 ## [0.1.0] - 2026-11-30
 
 ### Adicionado
