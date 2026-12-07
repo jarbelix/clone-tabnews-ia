@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Confete from "./confete";
 import styles from "./page.module.css";
@@ -25,9 +26,24 @@ async function obterTotalDeConteudos(): Promise<number | null> {
   }
 }
 
-export default async function Home() {
+// Componente assíncrono isolado: apenas ele aguarda a API, sob um
+// <Suspense>, para o restante da página ser renderizado de imediato.
+async function TotalDeConteudos() {
   const totalDeConteudos = await obterTotalDeConteudos();
 
+  if (totalDeConteudos === null) {
+    return <>Não foi possível carregar o total de conteúdos publicados agora.</>;
+  }
+
+  return (
+    <>
+      Total de conteúdos publicados no TabNews:{" "}
+      <strong>{totalDeConteudos.toLocaleString("pt-BR")}</strong>
+    </>
+  );
+}
+
+export default function Home() {
   return (
     <main className={styles.pagina}>
       <Confete />
@@ -42,14 +58,9 @@ export default async function Home() {
         </p>
 
         <p className={styles.total}>
-          {totalDeConteudos === null ? (
-            "Não foi possível carregar o total de conteúdos publicados agora."
-          ) : (
-            <>
-              Total de conteúdos publicados no TabNews:{" "}
-              <strong>{totalDeConteudos.toLocaleString("pt-BR")}</strong>
-            </>
-          )}
+          <Suspense fallback="Carregando o total de conteúdos publicados...">
+            <TotalDeConteudos />
+          </Suspense>
         </p>
 
         <a

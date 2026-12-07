@@ -6,14 +6,11 @@ import styles from "./hackeado.module.css";
 
 const caracteres = "01ABCDEF#@$%&*!<>/\\{}[]";
 
-export default function Hackeado() {
+// Chuva de caracteres vermelhos no canvas. Não guarda estado React: a
+// animação vive no canvas, então este componente nunca re-renderiza.
+function MatrixChuva() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [linhas, setLinhas] = useState<string[]>([]);
-  const [linhaAtual, setLinhaAtual] = useState<string | null>(null);
-  const [progresso, setProgresso] = useState(0);
-  const [segundos, setSegundos] = useState(300);
 
-  // Chuva de caracteres vermelhos no canvas.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -27,20 +24,31 @@ export default function Hackeado() {
     const ajustar = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      colunas = Array.from({ length: Math.floor(canvas.width / tamanho) }, () => Math.random() * -100);
+      colunas = Array.from(
+        { length: Math.floor(canvas.width / tamanho) },
+        () => Math.random() * -100,
+      );
+      // Redefinir width/height zera o estado do contexto 2D, então a fonte
+      // precisa ser reaplicada aqui (e não a cada frame).
+      ctx.font = `${tamanho}px monospace`;
     };
 
     const desenhar = () => {
+      // Cacheia dimensões e total de caracteres fora do laço: o loop roda a
+      // cada frame, então cada acesso conta.
+      const { width: largura, height: altura } = canvas;
+      const totalCaracteres = caracteres.length;
+
       ctx.fillStyle = "rgba(5, 0, 0, 0.08)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = `${tamanho}px monospace`;
+      ctx.fillRect(0, 0, largura, altura);
       ctx.fillStyle = "#ff2b2b";
 
-      colunas.forEach((y, i) => {
-        const caracter = caracteres[Math.floor(Math.random() * caracteres.length)];
+      for (let i = 0; i < colunas.length; i++) {
+        const y = colunas[i];
+        const caracter = caracteres[Math.floor(Math.random() * totalCaracteres)];
         ctx.fillText(caracter, i * tamanho, y * tamanho);
-        colunas[i] = y * tamanho > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
-      });
+        colunas[i] = y * tamanho > altura && Math.random() > 0.975 ? 0 : y + 1;
+      }
 
       frame = requestAnimationFrame(desenhar);
     };
@@ -55,7 +63,15 @@ export default function Hackeado() {
     };
   }, []);
 
-  // Texto digitando no "terminal".
+  return <canvas ref={canvasRef} className={styles.matrix} />;
+}
+
+// Texto digitando no "terminal". O estado fica isolado aqui para que cada
+// caractere digitado re-renderize apenas este bloco, e não a página toda.
+function Terminal() {
+  const [linhas, setLinhas] = useState<string[]>([]);
+  const [linhaAtual, setLinhaAtual] = useState<string | null>(null);
+
   useEffect(() => {
     const mensagens = [
       "Conectando ao seu dispositivo...",
@@ -104,7 +120,27 @@ export default function Hackeado() {
     };
   }, []);
 
-  // Porcentagem da barra.
+  return (
+    <div className={styles.terminal}>
+      {linhas.map((linha, indice) => (
+        <div key={indice} className={styles.linha}>
+          {linha}
+        </div>
+      ))}
+      {linhaAtual !== null ? (
+        <div className={styles.linha}>
+          {linhaAtual}
+          <span className={styles.cursor} />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+// Porcentagem da barra. Isolada para não re-renderizar terminal/contador.
+function BarraProgresso() {
+  const [progresso, setProgresso] = useState(0);
+
   useEffect(() => {
     let atual = 0;
     const intervalo = setInterval(() => {
@@ -112,14 +148,32 @@ export default function Hackeado() {
       setProgresso(atual);
       if (atual >= 100) clearInterval(intervalo);
     }, 420);
+
     return () => clearInterval(intervalo);
   }, []);
 
-  // Contador regressivo.
+  return (
+    <div className={styles.barraWrap}>
+      <div>
+        CRIPTOGRAFANDO ARQUIVOS... <span>{progresso}%</span>
+      </div>
+      <div className={styles.barra}>
+        <div className={styles.barraProgresso} />
+      </div>
+    </div>
+  );
+}
+
+// Contador regressivo. Isolado para atualizar só o próprio texto a cada
+// segundo.
+function Contador() {
+  const [segundos, setSegundos] = useState(300);
+
   useEffect(() => {
     const intervalo = setInterval(() => {
       setSegundos((atual) => Math.max(0, atual - 1));
     }, 1000);
+
     return () => clearInterval(intervalo);
   }, []);
 
@@ -127,8 +181,19 @@ export default function Hackeado() {
   const resto = String(segundos % 60).padStart(2, "0");
 
   return (
+    <div className={styles.contador}>
+      RESGATE EM{" "}
+      <span>
+        {minutos}:{resto}
+      </span>
+    </div>
+  );
+}
+
+export default function Hackeado() {
+  return (
     <main className={styles.pagina}>
-      <canvas ref={canvasRef} className={styles.matrix} />
+      <MatrixChuva />
       <div className={styles.vignette} />
       <div className={styles.scanlines} />
 
@@ -137,32 +202,9 @@ export default function Hackeado() {
         <h1 className={styles.titulo}>VOCÊ FOI HACKEADO</h1>
         <div className={styles.subtitulo}>■ SISTEMA COMPROMETIDO ■</div>
 
-        <div className={styles.terminal}>
-          {linhas.map((linha, indice) => (
-            <div key={indice} className={styles.linha}>
-              {linha}
-            </div>
-          ))}
-          {linhaAtual !== null && (
-            <div className={styles.linha}>
-              {linhaAtual}
-              <span className={styles.cursor} />
-            </div>
-          )}
-        </div>
-
-        <div className={styles.barraWrap}>
-          <div>
-            CRIPTOGRAFANDO ARQUIVOS... <span>{progresso}%</span>
-          </div>
-          <div className={styles.barra}>
-            <div className={styles.barraProgresso} />
-          </div>
-        </div>
-
-        <div className={styles.contador}>
-          RESGATE EM <span>{minutos}:{resto}</span>
-        </div>
+        <Terminal />
+        <BarraProgresso />
+        <Contador />
       </div>
 
       <Link className={styles.saida} href="/nomes" title="Sair da brincadeira">

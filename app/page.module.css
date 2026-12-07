@@ -40,6 +40,10 @@
 
 .total {
   margin: 0;
+  /* Reserva a linha enquanto o total chega por streaming, evitando
+     layout shift quando o valor substitui o fallback. */
+  line-height: 1.5;
+  min-height: 1.5em;
   font-size: 1rem;
   color: #666;
 }

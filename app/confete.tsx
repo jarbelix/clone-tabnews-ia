@@ -11,7 +11,14 @@ export default function Confete() {
 
   useEffect(() => {
     function atualizarDimensoes() {
-      setDimensoes({ width: window.innerWidth, height: window.innerHeight });
+      // Devolve o mesmo objeto quando nada mudou para o React descartar
+      // re-renders disparados por `resize` sem alteração real de tamanho.
+      setDimensoes((anteriores) =>
+        anteriores.width === window.innerWidth &&
+        anteriores.height === window.innerHeight
+          ? anteriores
+          : { width: window.innerWidth, height: window.innerHeight },
+      );
     }
 
     atualizarDimensoes();

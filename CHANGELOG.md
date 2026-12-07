@@ -2,6 +2,40 @@
 
 Todas as alterações relevantes deste projeto são registradas neste arquivo.
 
+## [Não publicado]
+
+### Alterado
+
+- Página inicial: o total de conteúdos do TabNews agora é carregado por um
+  componente assíncrono isolado em um `<Suspense>`, permitindo que título,
+  texto, link e rodapé apareçam de imediato enquanto o número chega em
+  streaming (com fallback de carregamento).
+
+### Corrigido
+
+- `next.config.ts`: adicionado `allowedDevOrigins` com o IP da rede local. Sem
+  isso, o Next 16 bloqueava recursos de dev cross-origin ao acessar o servidor
+  por `http://192.168.15.10:3000`, impedindo a hidratação dos componentes
+  cliente (o confete da página inicial não aparecia).
+
+### Desempenho
+
+- `Confete`: atualizações de `resize` sem mudança real de tamanho deixam de
+  disparar re-renders (o estado anterior é reaproveitado).
+- `Hackeado`: estados independentes (digitação do terminal, barra de progresso
+  e contador) foram extraídos em componentes próprios, então a digitação — que
+  atualiza a cada 18 ms — não re-renderiza mais a página inteira; a chuva do
+  canvas também virou um componente sem estado React.
+- `Hackeado`: largura/altura do canvas e o total de caracteres passam a ser
+  cacheados fora do laço de animação, que roda a cada frame; `forEach` com
+  closure foi trocado por um `for` simples, e a fonte do contexto 2D passou a
+  ser definida só ao redimensionar.
+- `Hackeado` (CSS): a pulsação do vignette anima `opacity` em vez de
+  `box-shadow`, e a barra de progresso cresce com `transform: scaleX()` em vez
+  de `width` — evita repaint/layout da tela inteira a cada frame.
+- Página inicial: a linha do total reserva altura enquanto o valor chega por
+  streaming, reduzindo layout shift.
+
 ## [0.2.0] - 2026-12-04
 
 ### Adicionado
