@@ -4,8 +4,20 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
 
 ## [Não publicado]
 
+### Adicionado
+
+- ESLint configurado conforme a documentação oficial do Next.js 16:
+  `eslint.config.mjs` (flat config) com `eslint-config-next/core-web-vitals`
+  e `eslint-config-next/typescript`, e script `npm run lint` (`eslint .`).
+- Prettier configurado (`.prettierrc.json` com as opções padrão e
+  `.prettierignore`), com os scripts `npm run format` e `npm run format:check`.
+  O `eslint-config-prettier` desativa as regras do ESLint que conflitam com o
+  Prettier.
+
 ### Alterado
 
+- Código, CSS e README formatados com o Prettier (apenas espaçamento e quebras
+  de linha, sem mudança de comportamento).
 - Página inicial: o total de conteúdos do TabNews agora é carregado por um
   componente assíncrono isolado em um `<Suspense>`, permitindo que título,
   texto, link e rodapé apareçam de imediato enquanto o número chega em

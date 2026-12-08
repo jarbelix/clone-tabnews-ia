@@ -32,7 +32,9 @@ async function TotalDeConteudos() {
   const totalDeConteudos = await obterTotalDeConteudos();
 
   if (totalDeConteudos === null) {
-    return <>Não foi possível carregar o total de conteúdos publicados agora.</>;
+    return (
+      <>Não foi possível carregar o total de conteúdos publicados agora.</>
+    );
   }
 
   return (

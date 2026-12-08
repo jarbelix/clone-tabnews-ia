@@ -1,0 +1,4 @@
+# Arquivos gerados ou de terceiros
+package-lock.json
+skills-lock.json
+.agents/

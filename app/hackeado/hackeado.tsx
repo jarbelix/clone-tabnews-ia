@@ -45,7 +45,8 @@ function MatrixChuva() {
 
       for (let i = 0; i < colunas.length; i++) {
         const y = colunas[i];
-        const caracter = caracteres[Math.floor(Math.random() * totalCaracteres)];
+        const caracter =
+          caracteres[Math.floor(Math.random() * totalCaracteres)];
         ctx.fillText(caracter, i * tamanho, y * tamanho);
         colunas[i] = y * tamanho > altura && Math.random() > 0.975 ? 0 : y + 1;
       }

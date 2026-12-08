@@ -22,6 +22,8 @@ npm install    # instalar dependências
 npm run dev    # servidor de desenvolvimento
 npm run build  # build de produção
 npm start      # servir build de produção
+npm run lint   # verificar o código com ESLint
+npm run format # formatar o código com Prettier
 ```
 
 ## Convenções

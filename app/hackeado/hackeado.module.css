@@ -51,8 +51,13 @@
 }
 
 @keyframes pulsar {
-  0%, 100% { opacity: 0; }
-  50%      { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .conteudo {
@@ -75,26 +80,57 @@
 }
 
 @keyframes tremer {
-  0%   { transform: translate(0, 0) rotate(0deg); }
-  25%  { transform: translate(-2px, 1px) rotate(-2deg); }
-  50%  { transform: translate(2px, -1px) rotate(2deg); }
-  75%  { transform: translate(-1px, -2px) rotate(1deg); }
-  100% { transform: translate(1px, 2px) rotate(-1deg); }
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-2px, 1px) rotate(-2deg);
+  }
+  50% {
+    transform: translate(2px, -1px) rotate(2deg);
+  }
+  75% {
+    transform: translate(-1px, -2px) rotate(1deg);
+  }
+  100% {
+    transform: translate(1px, 2px) rotate(-1deg);
+  }
 }
 
 .titulo {
   font-size: clamp(2rem, 7vw, 5rem);
   letter-spacing: 0.1em;
   margin: 0.2em 0;
-  text-shadow: 0 0 10px #ff0000, 0 0 40px #aa0000;
+  text-shadow:
+    0 0 10px #ff0000,
+    0 0 40px #aa0000;
   animation: glitch 2.5s infinite;
 }
 
 @keyframes glitch {
-  0%, 92%, 100% { transform: none; text-shadow: 0 0 10px #ff0000, 0 0 40px #aa0000; }
-  93%  { transform: translate(-4px, 2px); text-shadow: 4px 0 #00ffff, -4px 0 #ff0000; }
-  95%  { transform: translate(5px, -2px); text-shadow: -4px 0 #00ffff, 4px 0 #ff0000; }
-  97%  { transform: translate(-2px, 0); }
+  0%,
+  92%,
+  100% {
+    transform: none;
+    text-shadow:
+      0 0 10px #ff0000,
+      0 0 40px #aa0000;
+  }
+  93% {
+    transform: translate(-4px, 2px);
+    text-shadow:
+      4px 0 #00ffff,
+      -4px 0 #ff0000;
+  }
+  95% {
+    transform: translate(5px, -2px);
+    text-shadow:
+      -4px 0 #00ffff,
+      4px 0 #ff0000;
+  }
+  97% {
+    transform: translate(-2px, 0);
+  }
 }
 
 .subtitulo {
@@ -104,7 +140,11 @@
   animation: piscar 1s steps(2) infinite;
 }
 
-@keyframes piscar { 50% { opacity: 0.35; } }
+@keyframes piscar {
+  50% {
+    opacity: 0.35;
+  }
+}
 
 .terminal {
   width: min(680px, 100%);
@@ -117,7 +157,10 @@
   line-height: 1.7;
 }
 
-.terminal .linha::before { content: "> "; color: #ff6b6b; }
+.terminal .linha::before {
+  content: "> ";
+  color: #ff6b6b;
+}
 
 .cursor {
   display: inline-block;
@@ -155,7 +198,11 @@
   animation: carregar 12s linear forwards;
 }
 
-@keyframes carregar { to { transform: scaleX(1); } }
+@keyframes carregar {
+  to {
+    transform: scaleX(1);
+  }
+}
 
 .contador {
   margin-top: 1.5rem;
@@ -174,4 +221,6 @@
   text-decoration: none;
 }
 
-.saida:hover { color: #ff6b6b; }
+.saida:hover {
+  color: #ff6b6b;
+}
