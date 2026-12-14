@@ -18,6 +18,10 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
   `eslint --fix` + `prettier --write` (JS/TS) ou só pelo `prettier --write`
   (demais arquivos), conforme o `.lintstagedrc.json`. Erros de lint bloqueiam
   o commit; correções automáticas entram no próprio commit.
+- Workflow do GitHub Actions (`.github/workflows/linting.yaml`) que roda, em
+  todo pull request, o ESLint (`npm run lint`) e a verificação do Prettier
+  (`npm run format:check`) em jobs paralelos, com `actions/checkout@v7` e
+  `actions/setup-node@v7` (Node LTS e cache do npm).
 
 ### Alterado
 
