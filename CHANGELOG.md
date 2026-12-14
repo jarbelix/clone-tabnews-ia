@@ -13,6 +13,11 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
   `.prettierignore`), com os scripts `npm run format` e `npm run format:check`.
   O `eslint-config-prettier` desativa as regras do ESLint que conflitam com o
   Prettier.
+- Hook de pre-commit com Husky 9 e lint-staged 16: o `npm install` instala o
+  hook (script `prepare`), e a cada commit os arquivos em stage passam pelo
+  `eslint --fix` + `prettier --write` (JS/TS) ou só pelo `prettier --write`
+  (demais arquivos), conforme o `.lintstagedrc.json`. Erros de lint bloqueiam
+  o commit; correções automáticas entram no próprio commit.
 
 ### Alterado
 
