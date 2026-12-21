@@ -22,6 +22,11 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
   todo pull request, o ESLint (`npm run lint`) e a verificação do Prettier
   (`npm run format:check`) em jobs paralelos, com `actions/checkout@v7` e
   `actions/setup-node@v7` (Node LTS e cache do npm).
+- Vitest configurado com o comando `npm test`: faz o build de produção, sobe o
+  servidor em uma porta livre, verifica que a home retorna 200 com "Em
+  Construção" e que um endereço inexistente retorna 404, e desliga o servidor.
+- Workflow do GitHub Actions (`.github/workflows/testes.yaml`) que roda o
+  `npm test` em todo pull request.
 
 ### Alterado
 

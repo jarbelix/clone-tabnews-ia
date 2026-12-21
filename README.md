@@ -17,3 +17,12 @@ Páginas disponíveis:
 - `/hackeado` — página de brincadeira
 
 Os links para `/nomes` e `/hackeado` ficam no rodapé da página inicial.
+
+## Testes
+
+```bash
+npm test
+```
+
+Faz o build de produção, sobe o servidor em uma porta livre, roda os testes com
+Vitest e desliga o servidor no final.
