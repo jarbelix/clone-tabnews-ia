@@ -1,11 +1,28 @@
-import { Pool, type QueryResultRow } from "pg";
+import { Pool, type PoolConfig, type QueryResultRow } from "pg";
+
+// Nos ambientes hospedados a DATABASE_URL tem prioridade; as credenciais
+// separadas atendem o banco local, que não usa SSL.
+function obterCredenciais(): PoolConfig {
+  if (process.env.DATABASE_URL) {
+    return {
+      connectionString: process.env.DATABASE_URL,
+      // Verifica o certificado do servidor. Um `sslmode` na própria URL
+      // prevalece sobre este valor.
+      ssl: true,
+    };
+  }
+
+  return {
+    host: process.env.POSTGRES_HOST,
+    port: Number(process.env.POSTGRES_PORT),
+    user: process.env.POSTGRES_USER,
+    password: process.env.POSTGRES_PASSWORD,
+    database: process.env.POSTGRES_DB,
+  };
+}
 
 const pool = new Pool({
-  host: process.env.POSTGRES_HOST,
-  port: Number(process.env.POSTGRES_PORT),
-  user: process.env.POSTGRES_USER,
-  password: process.env.POSTGRES_PASSWORD,
-  database: process.env.POSTGRES_DB,
+  ...obterCredenciais(),
   connectionTimeoutMillis: 5_000,
 });
 

@@ -38,6 +38,10 @@ npm run db:down  # remove o container (os dados permanecem no volume)
 Usuário, senha e nome do banco só são aplicados na primeira subida, quando o
 volume é criado.
 
+Nos ambientes hospedados, defina a `DATABASE_URL`. Quando ela existe, tem
+prioridade sobre as variáveis `POSTGRES_*`, e a conexão usa SSL com verificação
+do certificado, a menos que a URL traga outro `sslmode`.
+
 ## Testes
 
 ```bash

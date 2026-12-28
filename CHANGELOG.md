@@ -36,6 +36,8 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
 - Rota `GET /api/v1/status`, que retorna a data e hora atual e, do banco de
   dados, a versão, o máximo de conexões e as conexões abertas (503 se o banco
   estiver fora do ar). O acesso ao banco usa a biblioteca `pg`.
+- Suporte à `DATABASE_URL`, que tem prioridade sobre as credenciais separadas e
+  conecta com SSL, verificando o certificado do servidor.
 - Testes E2E de `/api/v1/status`, `/nomes` e `/hackeado`, e a regra no
   `AGENTS.md` de que toda rota precisa de um. O `npm test` agora também sobe o
   banco de dados local.
