@@ -9,6 +9,9 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
 - ESLint configurado conforme a documentação oficial do Next.js 16:
   `eslint.config.mjs` (flat config) com `eslint-config-next/core-web-vitals`
   e `eslint-config-next/typescript`, e script `npm run lint` (`eslint .`).
+- Plugin do Vitest no ESLint (`@vitest/eslint-plugin` 1.6.27, a última versão
+  compatível com o TypeScript 5), com as regras
+  recomendadas aplicadas aos arquivos `tests/**/*.test.ts`.
 - Prettier configurado (`.prettierrc.json` com as opções padrão e
   `.prettierignore`), com os scripts `npm run format` e `npm run format:check`.
   O `eslint-config-prettier` desativa as regras do ESLint que conflitam com o
@@ -27,6 +30,17 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
   Construção" e que um endereço inexistente retorna 404, e desliga o servidor.
 - Workflow do GitHub Actions (`.github/workflows/testes.yaml`) que roda o
   `npm test` em todo pull request.
+- Banco de dados local com Postgres 19.0 no Docker (`compose.yaml`), com
+  credenciais no `.env.development` (versionado, só para uso local) e os scripts
+  `npm run db:up` e `npm run db:down`.
+- Rota `GET /api/v1/status`, que retorna a data e hora atual e, do banco de
+  dados, a versão, o máximo de conexões e as conexões abertas (503 se o banco
+  estiver fora do ar). O acesso ao banco usa a biblioteca `pg`.
+- Suporte à `DATABASE_URL`, que tem prioridade sobre as credenciais separadas e
+  conecta com SSL, verificando o certificado do servidor.
+- Testes E2E de `/api/v1/status`, `/nomes` e `/hackeado`, e a regra no
+  `AGENTS.md` de que toda rota precisa de um. O `npm test` agora também sobe o
+  banco de dados local.
 
 ### Alterado
 
@@ -43,6 +57,12 @@ Todas as alterações relevantes deste projeto são registradas neste arquivo.
   isso, o Next 16 bloqueava recursos de dev cross-origin ao acessar o servidor
   por `http://192.168.15.10:3000`, impedindo a hidratação dos componentes
   cliente (o confete da página inicial não aparecia).
+
+### Segurança
+
+- Next.js atualizado de 16.2.12 para 16.5.3 (e `eslint-config-next` junto), o
+  que corrige as falhas conhecidas apontadas pelo `npm audit`, incluindo uma
+  crítica de execução remota de código.
 
 ### Desempenho
 

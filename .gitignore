@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# credenciais apenas do banco local de desenvolvimento
+!.env.development
 
 # vercel
 .vercel
