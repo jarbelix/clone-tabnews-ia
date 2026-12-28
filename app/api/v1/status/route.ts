@@ -10,7 +10,7 @@ type StatusDoBanco = {
 // como em "19.0 (Debian 19.0-2)"; só o número interessa.
 const CONSULTA_DE_STATUS = `
   SELECT
-    '18.0' AS versao,
+    split_part(current_setting('server_version'), ' ', 1) AS versao,
     current_setting('max_connections')::int AS maximo_de_conexoes,
     (
       SELECT count(*)::int
