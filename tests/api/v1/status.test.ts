@@ -56,3 +56,7 @@ test("GET /api/v1/status conta as conexões abertas de verdade", async () => {
     await Promise.all(clientes.map((cliente) => cliente.end()));
   }
 });
+
+test("GET /api/v1/status responde", async () => {
+  await fetch(urlStatus);
+});
