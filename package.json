@@ -10,20 +10,25 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "test": "next build && vitest run"
+    "test": "npm run db:up && next build && vitest run",
+    "db:up": "docker compose --env-file .env.development up -d --wait",
+    "db:down": "docker compose --env-file .env.development down"
   },
   "dependencies": {
-    "next": "16.2.12",
+    "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.2.4",
     "react-confetti": "^6.4.0",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/eslint-plugin": "1.6.27",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.12",
+    "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",

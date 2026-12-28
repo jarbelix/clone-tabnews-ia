@@ -1,5 +1,9 @@
 import { defineConfig } from "vitest/config";
 
+// O `next start` não lê o .env.development; carregado aqui, ele chega ao
+// servidor e aos testes, que usam o banco local de verdade.
+process.loadEnvFile(".env.development");
+
 export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
